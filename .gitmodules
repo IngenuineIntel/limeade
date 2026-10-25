@@ -1,6 +1,0 @@
-[submodule "liblimeade"]
-	path = liblimeade
-	url = https://github.com/ingenuineintel/liblimeade
-[submodule "limeade-client"]
-	path = limeade-client
-	url = https://github.com/ingenuineintel/limeade-client
