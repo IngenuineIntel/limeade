@@ -21,12 +21,13 @@ live here when the time comes to develope them.
 
 These repositories are as follows:
 
-- [liblimeade](github.com/ingenuineintel/liblimeade), which defines
-  the network protocol Limeade uses
-- [Limeade Client](github.com/ingenuineintel/limeade-client), which
-  is the client-side agent
-- [Limeade Receiver](github.com/ingenuineintel/limeade-receiver),
-  which is the server-side agent
+- **[liblimeade](https://github.com/ingenuineintel/liblimeade)**, which defines
+  the network protocol Limeade uses<br>![liblimeade code size in bytes](https://img.shields.io/github/languages/code-size/ingenuineintel/liblimeade) ![liblimeade top lang](https://img.shields.io/github/languages/top/ingenuineintel/liblimeade?color=orange) ![liblimeade license](https://img.shields.io/github/license/ingenuineintel/liblimeade)
+- **[Limeade Client](https://github.com/ingenuineintel/limeade-client)**, which
+  is the client-side agent<br>![limeade-client code size in bytes](https://img.shields.io/github/languages/code-size/ingenuineintel/limeade-client) ![limeade-client top lang](https://img.shields.io/github/languages/top/ingenuineintel/limeade-client?color=orange) ![limeade-client license](https://img.shields.io/github/license/ingenuineintel/limeade-client)
+- **[Limeade Receiver](https://github.com/ingenuineintel/limeade-receiver)**,
+  which is the server-side agent<br>![limeade-receiver code size in bytes](https://img.shields.io/github/languages/code-size/ingenuineintel/limeade-receiver) ![limeade-receiver top lang](https://img.shields.io/github/languages/top/ingenuineintel/limeade-receiver?color=orange) ![limeade-receiver](https://img.shields.io/github/license/ingenuineintel/limeade-receiver)
+
 
 In the future, there'll be more repositories:
  
@@ -40,7 +41,7 @@ Any/all code pertaining to Limeade is under the
 unless specified otherwise.
 
 > [!WARNING]
-** If you contribute code to any of these respositories, it is
+**If you contribute code to any of these respositories, it is
 assumed that your contribution is under the AGPLv3 license, unless
 expressly specified within that project. If you wish for your
 contributions to be licensed differently, _you must say so_,
@@ -72,13 +73,11 @@ group along can:
 
 Only `root` can edit the INI configuration files the programs use.
 
-## Tech Stack TLDR
+## Installation
 
-| Component | Language |
-| :-------- | -------: |
-| liblimeade | C |
-| Limeade Client | C |
-| Limeade Receiver | Rust |
-| Limeade TUI | Go (Bubbletea) |
-| Limeade GUI | C# (.NET Razor) |
+Workin' on it.
+
+## Documentation
+
+Workin' on it
 
