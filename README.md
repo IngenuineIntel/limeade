@@ -46,7 +46,7 @@ expressly specified within that project. If you wish for your
 contributions to be licensed differently, _you must say so_,
 or else your contribution will be assumed to be under the AGPLv3.
 Note also that any code whose license is incompatible will be
-rejected to prevent the programs' licensing from being tainted.
+rejected to prevent the programs' licensing from being tainted.**
 
 ## Technical Details
 
