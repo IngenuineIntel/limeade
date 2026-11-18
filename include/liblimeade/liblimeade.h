@@ -425,23 +425,24 @@ struct limeade_proc_generic
   struct limeade_indiv_proc *procs;
 };
 
-// equivalent to LIMEADE_PACKET_PROC_UPDATe
+// equivalent to LIMEADE_PACKET_PROC_UPDATE
 struct limeade_proc_update
 {
   uint32_t ts_s;
   uint16_t ts_ms;
-  uint16_t total_died;                 // total dead processes
-  uint16_t total_altered;              // total altered processes
-  pid_t *died;                         // list of dead processes
+  uint16_t total_died;                // total dead processes
+  uint16_t total_altered;             // total altered processes
+  pid_t *died;                        // list of dead processes
   struct limeade_indiv_proc *altered; // data of altered processes
 };
 
 struct limeade_perf
 {
+  uint32_t ts_s;
+  uint32_t ts_ms;
   uint8_t perc_cpu_user; // percent of CPU usage in user mode
   uint8_t perc_cpu_sys;  // percent of CPU usage in system mode
 
-  uint32_t mem_total_kb;
   uint32_t mem_free_kb;
   uint32_t mem_available_kb;
   uint32_t mem_cached_kb;

@@ -306,11 +306,13 @@ void limeade_populate_packet(struct limeade_packet_data *in,
     {
       struct limeade_perf data = va_arg(arg, struct limeade_perf);
 
+      INC(data.ts_s);
+      FDELIM();
+      INC(data.ts_ms);
+      FDELIM();
       INC(data.perc_cpu_user);
       FDELIM();
       INC(data.perc_cpu_sys);
-      FDELIM();
-      INC(data.mem_total_kb);
       FDELIM();
       INC(data.mem_free_kb);
       FDELIM();
