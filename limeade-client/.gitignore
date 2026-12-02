@@ -1,0 +1,8 @@
+*.o
+*.so
+
+*.out
+
+engine/build/*
+
+limeade-client
