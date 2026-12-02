@@ -1,0 +1,104 @@
+// parse_helpers.c
+//
+// Copyright (C) 2026 Roan Rothrock
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU Affero General Public License as published
+// by the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU Affero General Public License for more details.
+//
+// You should have received a copy of the GNU Affero General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+
+#include<emmintrin.h>
+#include<stddef.h>
+#include<string.h>
+
+#include<zlib.h>
+
+#include <liblimeade/liblimeade-internal.h>
+
+int limeade_decompress_packet(struct limeade_recvd *pkt)
+{
+  struct limeade_packet_flags *f;
+
+  f = pkt->flags;
+
+  if(!f->compr_lvl)
+    return LIMEADE_SUCCESS;
+
+  uLongf new_l = LIMEADE_MAX_PKT_SZ;
+  void *new = malloc((int)new_l);
+  if(!new)
+    return LIMEADE_ERROR_MEMORY;
+
+  if(uncompress(new, &new_l, pkt->data,
+                f->packet_size - sizeof(*f) - sizeof(LIMEADE_MAGIC)) != Z_OK)
+  {
+    free(new);
+    return LIMEADE_ERROR_COMPRESSION;
+  }
+
+  pkt->pkt_sz = sizeof(LIMEADE_MAGIC) + sizeof(*f) + new_l;
+  pkt->pkt    = realloc(pkt->pkt, pkt->pkt_sz);
+
+  if(!pkt->pkt)
+  {
+    free(new);
+    return LIMEADE_ERROR_MEMORY;
+  }
+
+  pkt->flags = pkt->pkt   + sizeof(LIMEADE_MAGIC);
+  pkt->data  = pkt->flags + sizeof(*f);
+  memcpy(pkt->data, new, new_l);
+  f = pkt->flags;
+  f->packet_size = pkt->pkt_sz;
+  f->compr_lvl   = 0;
+
+  free(new);
+
+  return LIMEADE_SUCCESS;
+}
+
+// note: implementing this without SIMD would feel pretty gross, it's
+// unconventional but improves performance relatively quickly
+// also note that this uses SSE2 (16 byte) instead of AVX2 (32 byte) because I
+// forsee the strings being passed into this function not being very long
+int limeade_pkt_strlen(const char *s, uint32_t max_len)
+{
+  __m128i fd, rd, chunk, m1, m2, mask;
+  int match;
+  uint32_t len;
+
+  fd = _mm_set1_epi8(LIMEADE_FIELD_DELIM);
+  rd = _mm_set1_epi8(LIMEADE_ROW_DELIM);
+  len = 0;
+
+  while(max_len >= 16)
+  {
+    chunk = _mm_loadu_si128((const __m128i*)s);
+    m1    = _mm_cmpeq_epi8(chunk, fd);
+    m2    = _mm_cmpeq_epi8(chunk, rd);
+    mask  = _mm_or_si128(m1, m2);
+    match = _mm_movemask_epi8(mask);
+
+    if(match)
+      return len + __builtin_ctz(match);
+
+    s += 16;
+    len += 16;
+    max_len -= 16;
+  }
+
+  for(uint32_t i = 0; i < max_len; i++)
+    if(s[i] == LIMEADE_FIELD_DELIM || s[i] == LIMEADE_ROW_DELIM)
+      return len + i;
+  return -1;
+}
+
