@@ -15,24 +15,7 @@ Limeade is very new, and still undergoing development. Bugs are
 copious, and I am working hard to fix them as I attempt to reach a
 stable release of _v0.1_.
 
-Limeade lives in a variety of other repositories. However, the
-programs' install scripts, packaging scripts, and documentation will
-live here when the time comes to develope them.
 
-These repositories are as follows:
-
-- **[liblimeade](https://github.com/ingenuineintel/liblimeade)**, which defines
-  the network protocol Limeade uses<br>![liblimeade code size in bytes](https://img.shields.io/github/languages/code-size/ingenuineintel/liblimeade) ![liblimeade top lang](https://img.shields.io/github/languages/top/ingenuineintel/liblimeade?color=orange) ![liblimeade license](https://img.shields.io/github/license/ingenuineintel/liblimeade)
-- **[Limeade Client](https://github.com/ingenuineintel/limeade-client)**, which
-  is the client-side agent<br>![limeade-client code size in bytes](https://img.shields.io/github/languages/code-size/ingenuineintel/limeade-client) ![limeade-client top lang](https://img.shields.io/github/languages/top/ingenuineintel/limeade-client?color=orange) ![limeade-client license](https://img.shields.io/github/license/ingenuineintel/limeade-client)
-- **[Limeade Receiver](https://github.com/ingenuineintel/limeade-receiver)**,
-  which is the server-side agent<br>![limeade-receiver code size in bytes](https://img.shields.io/github/languages/code-size/ingenuineintel/limeade-receiver) ![limeade-receiver top lang](https://img.shields.io/github/languages/top/ingenuineintel/limeade-receiver?color=orange) ![limeade-receiver](https://img.shields.io/github/license/ingenuineintel/limeade-receiver)
-
-
-In the future, there'll be more repositories:
- 
- - [Limeade TUI](#), for analyzing Limeade data from the command line
- - [Limeade GUI](#), for analyzing Limeade data from the browser
 
 ## Licensing
 

@@ -227,6 +227,7 @@ int get_cpu_info(struct cpu_info *out)
 
     if(TARGET_MATCH(line_start, key_len, VENDOR_ID_TARGET))
     {
+      // TODO can I just strdup?
       free(out->vendor_id);
       out->vendor_id = malloc(val_len + 1);
       if(!out->vendor_id)
@@ -235,6 +236,7 @@ int get_cpu_info(struct cpu_info *out)
       out->vendor_id[val_len] = '\0';
     } else if(TARGET_MATCH(line_start, key_len, MODEL_NAME_TARGET))
     {
+      // here, too?
       free(out->model_name);
       out->model_name = malloc(val_len + 1);
       if(!out->model_name)

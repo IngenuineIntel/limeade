@@ -15,7 +15,7 @@ so: objs
 
 clean:
 	-@rm -f $(OBJS) liblimeade-0.1.so liblimeade.o
-	-@$(MAKE) -C tests clean
+	-@$(MAKE) -C ../test/liblimeade clean
 
 install: so uninstall
 	sudo cp liblimeade-0.1.so /usr/local/lib/liblimeade.so.0.1
@@ -33,5 +33,5 @@ uninstall:
 	-sudo rm /etc/ld.so.conf.d/liblimeade.conf
 	sudo ldconfig
 
-tests: clean install
-	$(MAKE) -C tests all
+tests:
+	$(MAKE) -C ../test liblimeade

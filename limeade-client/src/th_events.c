@@ -13,7 +13,7 @@
 
 #include "logging.h"
 #include "thread_pass.h"
-#include "../engine/type_enum.h"
+#include "../../lce/type_enum.h"
 
 #define INC(idx, end)\
   idx = memchr(idx, '\t', end - idx);\

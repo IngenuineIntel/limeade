@@ -1,0 +1,8 @@
+*.svg
+*.csv
+*.png
+*.txt
+test*.out
+.env/
+bin/
+pocs/poc*.*san
