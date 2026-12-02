@@ -1,10 +1,10 @@
-name: Compilation & Regression Tests
+name: Tests
 
 on:
   push:
-    branches: [ "dev" ]
+    branches: [ "main", "dev" ]
   pull_request:
-    branches: [ "dev" ]
+    branches: [ "main", "dev" ]
 
 jobs:
   test:
@@ -14,11 +14,8 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: install Valgrind
-      run: sudo apt install valgrind
+    - name: Install test dependencies
+      run: sudo apt-get update && sudo apt-get install -y libclang-dev valgrind
 
-    - name: make & install
-      run: sudo make install
-    
-    - name: make & run tests
-      run: make tests
+    - name: Run test suite
+      run: make test
