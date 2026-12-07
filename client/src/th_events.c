@@ -25,6 +25,7 @@ int parse_lce_stream(const void *in, uint32_t in_sz,
   /* Takes data read from LCE and processes it into data usable by liblimeade
    * to generate packets.
    * NOTE: this function assumes that `in` is NULL terminated
+   * FIXME: this function has unnecessarily inperformant
    */
   register struct limeade_indiv_event *j;
   const void * const buff_end = in + in_sz;
@@ -91,14 +92,11 @@ int parse_lce_stream(const void *in, uint32_t in_sz,
     //log_dbg2("ts_s=%i, ts_ms=%i, type=%s", j->ts_s, j->ts_ms, j->syscall);
     //log_dbg2("arg1=%s, arg2=%s, retval=%i", j->arg1, j->arg2, j->retval);
 
-    goto iter_end;
-
 premature_line_end:
-iter_end:
     nr_parsed++;
 skip_iter:
     line_end++;
-}
+  }
 premature_end:
   return nr_parsed;
 }
