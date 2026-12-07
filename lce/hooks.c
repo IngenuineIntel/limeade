@@ -306,10 +306,12 @@ int lce_hook_kill(struct kprobe *p, struct pt_regs *regs)
 
   regs = (struct pt_regs*)regs->di;
 
+#ifdef LCE_HOOK_KILL_IGNORE_SIG_0
   // if the provided signal is 0, kill is simply being used to check if a
   // process is alive, and, likewise, probably isn't worth tracking
   if(!regs->si)
     return 0;
+#endif
 
   struct lce_event ev;
 

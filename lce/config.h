@@ -47,7 +47,13 @@
 
 #define LCE_HOOK_FORK     // 1
 #define LCE_HOOK_EXECVE   // 1
-#define LCE_HOOK_KILL     // 0
+#define LCE_HOOK_KILL     // 2
+
+// ommit kills when the signal is 0
+// many larger programs use kill(pid, 0) many different times a minute
+// simply to make sure that all of the program's processes are alive
+// (for example, Electron seems to do this)
+#define LCE_HOOK_KILL_IGNORE_SIG_0
 
 #define LCE_HOOK_BIND     // 0
 #define LCE_HOOK_SENDTO   // 0
