@@ -62,10 +62,10 @@
 #define LCE_HOOK_ACCEPT   // 1
 
 // getuid, geteuid, getresuid
-#define LCE_HOOK_GETUID_FAMILY // 2
+//#define LCE_HOOK_GETUID_FAMILY // 2
 
 // getgid, getegid, getpgid, getresgid
-#define LCE_HOOK_GETGID_FAMILY // 2
+//#define LCE_HOOK_GETGID_FAMILY // 2
 
 // getpid, getppid
 //#define LCE_HOOK_GETPID_FAMILY // 2

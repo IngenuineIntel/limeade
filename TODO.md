@@ -10,7 +10,7 @@
 
 ## Features
 
- - [ ] More syscalls supported by LCE 
+ - [ ] More syscalls supported by LCE (vfork, clone, posix_spawn)
  - [ ] Detecting and truncating redundant logs (like unlinking over and over) (if possible)
  - [X] Settings for more granular control of probing behavior in LCE
  - [X] Better top-level Makefile

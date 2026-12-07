@@ -1,15 +1,12 @@
 use std::fs::File;
 use std::io::{self, Write};
-use std::process;
 use std::sync::Mutex;
 
 use chrono::{Local, Utc};
 
 pub(crate) static LOGGING_FD: Mutex<Option<Box<dyn Write + Send>>> = Mutex::new(None);
-pub(crate) static PID: Mutex<u32> = Mutex::new(0);
 
 pub fn log_init(stream: Option<File>) {
-    *PID.lock().unwrap() = process::id();
     let output: Box<dyn Write + Send> = match stream {
         Some(file) => Box::new(file),
         None => Box::new(io::stderr()),
@@ -111,4 +108,3 @@ macro_rules! err {
   }
 }
 
-// TODO build test

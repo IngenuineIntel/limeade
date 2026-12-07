@@ -1,5 +1,7 @@
 -- init.sql
 
+PRAGMA journal_mode = WAL;
+
 CREATE TABLE metadata (
     ts_s INTEGER NOT NULL
   , ts_ms INTEGER NOT NULL
