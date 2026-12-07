@@ -35,7 +35,6 @@ install: uninstall clean limeade-client
 	sudo chmod 2750 /etc/limeade
 	sudo chmod 2770 /etc/limeade/history
 	sudo find /etc/limeade/history -type f -exec chown root:limeade {} + -exec chmod 0660 {} +
-	make -C ../lce install
 
 uninstall:
 	-sudo rm /usr/local/sbin/limeade-client /usr/local/bin/limeade-client
