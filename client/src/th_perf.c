@@ -202,9 +202,11 @@ void *th_perf(struct thread_pass * const glbl)
   pthread_mutex_lock(&glbl->mtx_perf_err);
   log_dbg("th_perf ready");
   sem_post(&glbl->sem_ready);
+
+  // TODO is this... okay?
   while(sem_wait(&glbl->sem_start) != 0 && errno == EINTR);
 
-  while(sem_trywait(&glbl->sem_shutdown) != 0 && errno == EAGAIN)
+  do
   {
     clock_gettime(CLOCK_MONOTONIC, &iter_start);
 
@@ -244,8 +246,9 @@ void *th_perf(struct thread_pass * const glbl)
       continue;
     }
 
-    nanosleep(&real_wait, &diff);
-  }
+      break;
+  } while(sem_timedwait(&glbl->sem_shutdown, &real_wait) || errno == ETIMEDOUT);
+
 err:
   pthread_mutex_unlock(&glbl->mtx_perf_err);
   return NULL;
