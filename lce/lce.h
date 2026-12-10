@@ -97,6 +97,7 @@ GEN_HOOK(lce_hook_write);
 
 #ifdef LCE_HOOK_FORK
 GEN_HOOK(lce_hook_fork);
+GEN_HOOK(lce_hook_vfork);
 #endif
 
 #ifdef LCE_HOOK_EXECVE
@@ -218,6 +219,7 @@ struct kprobe lce_kprobes[] = {
 
 #ifdef LCE_HOOK_FORK
   ENTRY(fork, lce_hook_fork),
+  ENTRY(vfork, lce_hook_vfork),
 #endif
 
 #ifdef LCE_HOOK_EXECVE
@@ -352,6 +354,7 @@ struct kretprobe lce_kretprobes[] = {
 
 #ifdef LCE_HOOK_FORK
   ENTRY(fork),
+  ENTRY(vfork),
 #endif
 
 #ifdef LCE_HOOK_EXECVE

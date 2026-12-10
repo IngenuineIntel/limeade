@@ -268,6 +268,23 @@ int lce_hook_fork(struct kprobe *p, struct pt_regs *regs)
   LCE_REGISTER(ev);
   return 0;
 }
+
+int lce_hook_vfork(struct kprobe *p, struct pt_regs *regs)
+{
+  LCE_HOOK_GUARD();
+
+  regs = (struct pt_regs*)regs->di;
+
+  struct lce_event ev;
+
+  ev.arg1[0] = '\x00';
+  ev.arg2[0] = '\x00';
+
+  LCE_PREP(ev, LCE_EVENT_VFORK);
+  LCE_REGISTER(ev);
+  return 0;
+}
+
 #endif
 
 #ifdef LCE_HOOK_EXECVE

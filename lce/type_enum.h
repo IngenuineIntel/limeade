@@ -21,6 +21,7 @@ enum lce_event_type
   LCE_EVENT_PWRITE,
 
   LCE_EVENT_FORK,
+  LCE_EVENT_VFORK,
   LCE_EVENT_EXECVE,
   LCE_EVENT_KILL,
 
@@ -81,6 +82,7 @@ static const char *LCE_EVENT_REPR[] = {
   "pwrite",
 
   "fork",
+  "vfork",
   "execve",
   "kill",
 
