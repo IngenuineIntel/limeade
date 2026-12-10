@@ -1,8 +1,5 @@
 // th_proc.c
 
-// FIXME this entire file is a mess
-// FIXME how 'bout NOT SCRAPPING AND REALLOCATING THE DYNAMIC ARRAY EVERY ITERATION
-
 #include<errno.h>
 #include<dirent.h>
 #include<stddef.h>
@@ -20,6 +17,7 @@
 #include "logging.h"
 #include "thread_pass.h"
 
+// FIXME a hashtable instead of a double-double linked list would be faster
 
 struct constant_proc_data
 {
@@ -768,7 +766,9 @@ void *th_proc(struct thread_pass * const glbl)
   sem_post(&glbl->sem_ready);
   while(sem_wait(&glbl->sem_start) != 0 && errno == EINTR);
 
-  do
+  nanosleep(&goal_wait, &diff);
+
+  while(sem_trywait(&glbl->sem_shutdown) != 0 && errno == EAGAIN)
   {
     clock_gettime(CLOCK_MONOTONIC, &iter_start);
 
@@ -778,25 +778,20 @@ void *th_proc(struct thread_pass * const glbl)
     if(ret < 0)
     {
       log_crit("failed to update proc entries, quitting proc thread");
-      break;
+      goto err;
     }
 
     ret = generic_from_entries(head, &pkt);
     if(ret < 0)
     {
       log_crit("failed to generate packet from proc entries, quitting proc thread");
-      break;
+      goto err;
     }
 
-    log_warn("I predict that the weird wait has started");
     ret = limeade_send_await(&glbl->lctx, LIMEADE_PACKET_PROC_GENERIC, pkt);
-    log_info("I predict that the weird wait shall have ended");
     generic_release(&pkt);
     if(ret != LIMEADE_OK)
-    {
-      log_crit("failed to send Limeade PROC packet: %s", LIMEADE_ERROR_REPRS[ret]);
-      break;
-    }
+      log_crit("failed to send proc_generic packet: %s", LIMEADE_ERROR_REPRS[ret]);
     
     clock_gettime(CLOCK_MONOTONIC, &iter_end);
 
@@ -818,8 +813,11 @@ void *th_proc(struct thread_pass * const glbl)
           ((int64_t)goal_wait.tv_sec) * 999999999 + goal_wait.tv_nsec);
       continue;
     }
-  } while(sem_timedwait(&glbl->sem_shutdown, &real_wait) != 0 && errno == ETIMEDOUT);
+    
+    nanosleep(&real_wait, &diff);
+  }
   
+err:
   free_proc_entries(head);
   pthread_mutex_unlock(&glbl->mtx_proc_err);
   return NULL;
