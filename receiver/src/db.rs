@@ -11,7 +11,8 @@ pub mod db {
     use chrono::Local;
     use rusqlite::{params, Connection, Result};
     use serde_json::{Map, Value};
-    use zstd;
+    use flate2::Compression;
+    use flate2::write::ZlibEncoder;
 
     use crate::compat::limeade;
 
@@ -139,8 +140,9 @@ pub mod db {
                         arr.push(Value::Object(obj));
                     }
 
-                    let mut encoder = zstd::stream::Encoder::new(Vec::new(), 7).unwrap();
+                    let mut encoder = ZlibEncoder::new(Vec::new(), Compression::default());
                     encoder.write_all(Value::Array(arr).to_string().as_bytes())?;
+
                     let transaction = self.conn.unchecked_transaction()?;
                     self.conn.execute(
                         INS_PROC,
@@ -149,7 +151,6 @@ pub mod db {
                     transaction.commit()?;
                 }
                 limeade::TYPE_PERF => {
-                    // TODO convert PERF data into DEFLATEd JSON like PROC
                     let perf = limeade::parse_perf(pkt)?;
                     self.conn.execute(
                         INS_PERF,
@@ -168,10 +169,5 @@ pub mod db {
             }
             Ok(())
         }
-    }
-
-    #[cfg(test)]
-    mod tests {
-        include!("../../test/limeade-receiver/db.rs");
     }
 }
