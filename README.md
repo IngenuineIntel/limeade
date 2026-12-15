@@ -11,10 +11,10 @@ running on less than 20 megabytes and a hundredth of a single CPU
 core.
 
 > [!NOTE]
-Limeade is very new, and still undergoing development. Bugs are
-copious, and I am working hard to fix them as I attempt to reach a
-stable release of _v0.1_.
-
+> Limeade is very new, and still undergoing development. Bugs are
+> increasingly minimal, but I would like to incorporate a few more
+> features before release _v0.1_ and turning my focus to UI projects
+> for Limeade.
 
 
 ## Licensing
@@ -35,12 +35,10 @@ rejected to prevent the programs' licensing from being tainted.**
 ## Technical Details
 
 Limeade's client system is in two parts: a kernel module for
-collecting system call data (called the LCE (Limeade Client Engine),
+collecting system call data (called the LCE (Limeade Client Engine)),
 and a program for reading that data, acquiring more data about the
 system's state, and sending it. Limeade operates through an SSH
-subsystem for both security and convenience; every Linux machine
-already has SSH, and no other system would be as intuitive to develop
-as SSH while keeping system compatibility and security.
+subsystem for both security and convenience.
 
 The receiver system lies on the other side of the subsystem. It
 collects all data the client sends, manages the connection, and
