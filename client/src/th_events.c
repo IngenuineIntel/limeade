@@ -105,7 +105,8 @@ void *th_events(struct thread_pass * const glbl)
 {
   struct timespec goal_wait, iter_start, iter_end, diff, real_wait;
   struct limeade_events pkt;
-  int amt, ret;
+  void *buffer = NULL;
+  int amt, ret, buf_sz;
 
   signal(SIGUSR1, thread_recv_sig);
 
@@ -127,7 +128,6 @@ void *th_events(struct thread_pass * const glbl)
   while(sem_wait(&glbl->sem_start) != 0 && errno == EINTR);
 
   struct limeade_indiv_event * const events = malloc(128 * sizeof(struct limeade_indiv_event));
-  void * const buffer = malloc(65536);
 
   pkt.events = events;
 
@@ -135,26 +135,38 @@ void *th_events(struct thread_pass * const glbl)
   {
     clock_gettime(CLOCK_MONOTONIC, &iter_start);
 
-    //log_dbg("EVENTS");
+    amt = 0;
+    buf_sz = 65536;
+   
+    for(;;)
+    {
+      buffer = realloc(buffer, buf_sz);
+      amt += fread(buffer + amt, 1, buf_sz, fd);
 
-    amt = fread(buffer, 1, 65536, fd);
-    if(!amt) // no data in procfile
-    {
-      //log_dbg3("no data in procfile, skipping this iteration");
-      goto iter_end;
+      if(!amt)
+        goto iter_end;
+      else if(amt < 0)
+      {
+        log_err("failed to read %s: %s", glbl->procfile, strerror(errno));
+        goto err;
+      } else if(amt < buf_sz)
+        break;
+
+      buf_sz += buf_sz;
     }
-    if(amt < 0)
-    {
-      log_err("failed to read %s: %s", glbl->procfile, strerror(errno));
-      goto err;
-    }
+
     
     pkt.nr_events = parse_lce_stream(buffer, amt, events, 128);
     if(!pkt.nr_events)
     {
       log_dbg2("failed to parse any data from the procfile (%i bytes)", amt);
       goto iter_end;
+    } else if (pkt.nr_events >= 128)
+    {
+      log_warn("Limeade dropped packets from LCE stream!");
+      log_info("Limeade will not do this in a future version of the program");
     }
+      
 
     ret = limeade_send_await(&glbl->lctx, LIMEADE_PACKET_EVENTS, pkt);
     if(ret != LIMEADE_OK)

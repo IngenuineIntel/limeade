@@ -109,7 +109,7 @@ pub mod db {
                 }
                 limeade::TYPE_PROC => {
                     /* snapshots are converted into JSON, then compressed via
-                     * Zstd (level 5)
+                     * Zlib DEFLATE
                      * while JSON inside a database is (justifiably) considered
                      * unidiomatic, there was no more convenient way to store
                      * the data while keeping it compressed */
@@ -128,6 +128,10 @@ pub mod db {
                         obj.insert("euid".into(), Value::Number(proc.euid.into()));
                         obj.insert("suid".into(), Value::Number(proc.suid.into()));
                         obj.insert("fsuid".into(), Value::Number(proc.fsuid.into()));
+                        obj.insert("rgid".into(), Value::Number(proc.rgid.into()));
+                        obj.insert("egid".into(), Value::Number(proc.egid.into()));
+                        obj.insert("sgid".into(), Value::Number(proc.sgid.into()));
+                        obj.insert("fsgid".into(), Value::Number(proc.fsgid.into()));
                         obj.insert("threads".into(), Value::Number(proc.threads.into()));
                         obj.insert("ram_kb".into(), Value::Number(proc.ram_kb.into()));
                         obj.insert("swap_kb".into(), Value::Number(proc.swap_kb.into()));
