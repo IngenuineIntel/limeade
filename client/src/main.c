@@ -225,7 +225,7 @@ int main(int argc, char **argv)
   }
 
   pthread_mutex_lock(&GLBL.lctx.mtx_pub_attrs);
-  GLBL.lctx.ack_wait_time_ms = 3000;
+  GLBL.lctx.ack_wait_time_ms = 2000;
   pthread_mutex_unlock(&GLBL.lctx.mtx_pub_attrs);
 
   struct limeade_intro introduction = generate_introduction();

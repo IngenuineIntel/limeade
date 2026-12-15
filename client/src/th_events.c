@@ -122,21 +122,21 @@ void *th_events(struct thread_pass * const glbl)
     return NULL;
   }
 
+  struct limeade_indiv_event * const events = malloc(128 * sizeof(struct limeade_indiv_event));
+  pkt.events = events;
+
   pthread_mutex_lock(&glbl->mtx_events_err);
   log_dbg("th_events ready");
+
   sem_post(&glbl->sem_ready);
   while(sem_wait(&glbl->sem_start) != 0 && errno == EINTR);
-
-  struct limeade_indiv_event * const events = malloc(128 * sizeof(struct limeade_indiv_event));
-
-  pkt.events = events;
 
   while(sem_trywait(&glbl->sem_shutdown) != 0 && errno == EAGAIN)
   {
     clock_gettime(CLOCK_MONOTONIC, &iter_start);
 
     amt = 0;
-    buf_sz = 65536;
+    buf_sz = 131072;
    
     for(;;)
     {

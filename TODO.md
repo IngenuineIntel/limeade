@@ -2,13 +2,18 @@
 
 ## Fixes
 
+ - [ ] Make sure Limeade Client is stable (with recent changes)
  - [X] Limeade Client hangs in a weird way when exiting from unrecoverable error
  - [X] LCE fails to captures forks
  - [X] LCE fails to capture ptraces
+ - [ ] Make the Client PROC thread's array only allocated once by using iteration
+ over doubly linked list to calculate the correct size beforehand
  - [ ] Make sure LCE cannot output partial data, that would be bad
 
 ## Features
 
+ - [ ] Make Receiver read from INI file `/limeade/limeade-receiver.ini` for
+ path to Limeade database
  - [X] Support for vfork syscall
  - [ ] Support for clone syscall
  - [ ] Support for posix_spawn syscall
@@ -29,3 +34,4 @@
  - [ ] Make LCE read configurations from `/limeade/lce.ini` instead of via a header
  - [ ] As impeccable of performance as possible
  - [ ] On-release packaging CI
+
