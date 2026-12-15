@@ -10,10 +10,18 @@
 
 ## Features
 
- - [ ] More syscalls supported by LCE (vfork, clone, posix_spawn)
+ - [X] Support for vfork syscall
+ - [ ] Support for clone syscall
+ - [ ] Support for posix_spawn syscall
+ - [ ] Increased verbosity for already supported syscalls
  - [ ] Concise information from complex syscalls in LCE (execveat, read)
  - [X] Settings for more granular control of probing behavior in LCE
  - [X] Better top-level Makefile
  - [X] Better repository arrangement as a whole
  - [X] Make Receiver output Zlib standard compressed data
 
+## >v0.1
+
+ - [ ] Make LCE read configurations from `/limeade/lce.ini` instead of via a header (maybe in v0.2)
+ - [ ] As impeccable of performance as possible
+ - [ ] On-release packaging CI
